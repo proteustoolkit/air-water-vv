@@ -44,7 +44,7 @@ if spongeLayer or levee or slopingSpongeLayer:
                                         porosityTypes=porosityTypes,
                                         dragAlphaTypes=dragAlphaTypes,
                                         dragBetaTypes=dragBetaTypes,
-                                        epsFact_solid = epsFact_solidTypes)
+                                        epsFact_porous = epsFact_solidTypes)  # 1.x epsFact_solid (zone smoothing) is epsFact_porous in 2.0
 else:
     coefficients = RANS2P.Coefficients(epsFact=epsFact_viscosity,
                                        sigma=0.0,
@@ -118,7 +118,7 @@ def getAFBC_p(x,flag):
     if flag == boundaryTags['left']:
         return lambda x,t: -twpflowVelocity_u(x,t)
     elif flag == boundaryTags['front']:
-        return lambda x,t: -currentVelocity
+        return lambda x,t: -v_current(x,t)
     elif flag == boundaryTags['bottom']:
         return lambda x,t: 0.0
     
